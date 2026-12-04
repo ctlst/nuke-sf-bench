@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>NUKE-SF &#9762; &mdash; tiny san francisco</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#87c8ee;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-user-select:none;user-select:none}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  .hud{position:fixed;z-index:5;color:#fff}
+  #title{top:14px;left:18px;text-shadow:0 2px 8px rgba(0,40,80,.45);pointer-events:none}
+  #title h1{margin:0;font-size:26px;letter-spacing:1px;font-weight:900}
+  #title h1 .rad{color:#ffd23e}
+  #title p{margin:2px 0 0;font-size:12px;opacity:.92}
+  #hint{top:16px;right:18px;text-align:right;font-size:12px;line-height:1.55;
+    opacity:.92;text-shadow:0 1px 4px rgba(0,40,80,.55)}
+  #aimRow{margin-top:6px;background:rgba(10,30,50,.55);padding:6px 10px;border-radius:8px;display:inline-block}
+  #aimRow input{accent-color:#ff4b3e;vertical-align:-1px}
+  #nukeWrap{bottom:24px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:10px}
+  #nukeBtn{font:900 20px/1 ui-sans-serif,system-ui;letter-spacing:2px;color:#fff;
+    background:linear-gradient(#ff5b45,#d92b1f);border:3px solid #ffd23e;border-radius:14px;
+    padding:15px 32px;cursor:pointer;
+    box-shadow:0 6px 24px rgba(217,43,31,.55),inset 0 2px 0 rgba(255,255,255,.35);
+    transition:transform .08s}
+  #nukeBtn:hover{transform:scale(1.05)}
+  #nukeBtn:active{transform:scale(.97)}
+  #nukeBtn:disabled{filter:grayscale(.65);cursor:default;transform:none}
+  #rebuildBtn{display:none;font:900 16px/1 ui-sans-serif,system-ui;letter-spacing:2px;color:#083a1c;
+    background:linear-gradient(#5fe08a,#22b45c);border:3px solid #eafff0;border-radius:12px;
+    padding:11px 24px;cursor:pointer;box-shadow:0 5px 18px rgba(20,120,60,.5)}
+  #rebuildBtn:hover{transform:scale(1.05)}
+  #banner{top:34%;left:50%;transform:translate(-50%,-50%) rotate(-5deg);display:none;
+    font:900 42px/1.15 ui-sans-serif,system-ui;color:#e02b20;
+    text-shadow:0 2px 0 #7a1410;border:6px solid #e02b20;border-radius:14px;
+    padding:18px 34px;background:rgba(255,252,245,.88);letter-spacing:2px;text-align:center;
+    box-shadow:0 10px 40px rgba(0,0,0,.35);pointer-events:none}
+  #banner small{display:block;font-size:13px;color:#7a1410;margin-top:8px;letter-spacing:1px;font-weight:700}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+  #toast{bottom:100px;left:50%;transform:translateX(-50%);background:rgba(10,30,50,.74);
+    padding:8px 18px;border-radius:999px;font-size:14px;transition:opacity .9s;white-space:nowrap;
+    pointer-events:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="title" class="hud">
+  <h1><span class="rad">&#9762;</span> NUKE-SF</h1>
+  <p>a tiny san francisco &mdash; can we nuke it?</p>
+</div>
+
+<div id="hint" class="hud">
+  drag &mdash; pan &nbsp;&middot;&nbsp; right-drag / Q&middot;E &mdash; rotate &nbsp;&middot;&nbsp; wheel &mdash; zoom<br>
+  N &mdash; nuke &nbsp;&middot;&nbsp; R &mdash; rebuild
+  <div id="aimRow"><label><input id="pickTarget" type="checkbox"/> click map to aim</label></div>
+</div>
+
+<div id="nukeWrap" class="hud">
+  <button id="rebuildBtn">&#9851; REBUILD SAN FRANCISCO</button>
+  <button id="nukeBtn">&#9762; NUKE SAN FRANCISCO</button>
+</div>
+
+<div id="banner" class="hud">
+  &#9762; SAN FRANCISCO HAS BEEN NUKE'D
+  <small>the meme is complete &mdash; press R or hit rebuild</small>
+</div>
+
+<div id="flash"></div>
+<div id="toast" class="hud" style="opacity:0"></div>
+
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
