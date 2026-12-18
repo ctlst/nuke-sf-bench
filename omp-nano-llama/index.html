@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#b8d8d4" />
+    <title>SF Sim — Can we nuke it?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-Bd7dNUDE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BkC-nygG.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D San Francisco city simulation"></canvas>
+
+      <header class="topbar">
+        <div class="brand glass">
+          <div class="brand-mark">SF</div>
+          <div class="brand-copy">
+            <h1>SAN FRANCISCO</h1>
+            <p>MINIATURE CITY SIM</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="weather glass">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15a4 4 0 0 1 .8-7.9A6 6 0 0 1 18 9a3 3 0 0 1 0 6H6Z"/><path d="M8 19h8M10 22h5"/></svg>
+            <div><strong>18°C</strong><span>COASTAL FOG</span></div>
+          </div>
+          <button class="icon-button glass" id="sound-button" title="Toggle sound" aria-label="Toggle sound">
+            <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+            <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
+          </button>
+          <button class="icon-button glass" id="reset-button" title="Reset city" aria-label="Reset city">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <aside class="intro glass">
+        <div class="eyebrow"><span class="live-dot"></span> LIVE SIMULATION</div>
+        <h2>A whole city.<br /><em>One big button.</em></h2>
+        <p>Explore the bay. Watch the traffic.<br />Then… can we nuke it?</p>
+        <div class="stats">
+          <div><span>POPULATION</span><strong id="population">864K</strong></div>
+          <div><span>CITY INTEGRITY</span><strong id="integrity">100%</strong></div>
+          <div><span>DETONATIONS</span><strong id="detonations">00</strong></div>
+        </div>
+      </aside>
+
+      <div id="labels" aria-hidden="true">
+        <div class="place-label" data-place="golden-gate"><span></span>Golden Gate Bridge</div>
+        <div class="place-label" data-place="transamerica"><span></span>Transamerica Pyramid</div>
+        <div class="place-label" data-place="ferry"><span></span>Ferry Building</div>
+        <div class="place-label" data-place="alcatraz"><span></span>Alcatraz</div>
+      </div>
+
+      <nav class="view-controls glass" aria-label="Camera controls">
+        <button id="zoom-in" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button id="zoom-out" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <span></span>
+        <button id="rotate-left" title="Rotate left" aria-label="Rotate left"><svg viewBox="0 0 24 24"><path d="M4 8V3m0 5h5M4.6 8a8 8 0 1 1-.4 7"/></svg></button>
+        <button id="rotate-right" title="Rotate right" aria-label="Rotate right"><svg viewBox="0 0 24 24"><path d="M20 8V3m0 5h-5m4.4 0a8 8 0 1 0 .4 7"/></svg></button>
+        <span></span>
+        <button id="reset-view" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></button>
+      </nav>
+
+      <div class="bottom-meta">
+        <div class="hint glass"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="18" rx="5"/><path d="M12 2v6"/></svg><span>DRAG TO ORBIT</span><i>·</i><span>SCROLL TO ZOOM</span></div>
+        <div class="speed glass" aria-label="Simulation speed">
+          <button id="pause-button" title="Pause simulation" aria-label="Pause simulation"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+          <button class="speed-button active" data-speed="1">1×</button>
+          <button class="speed-button" data-speed="2">2×</button>
+        </div>
+      </div>
+
+      <div class="dock glass">
+        <button class="dock-button active" id="explore-button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2Z"/></svg>
+          <span>EXPLORE</span>
+        </button>
+        <div class="dock-divider"></div>
+        <button class="nuke-button" id="nuke-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4"/></svg>
+          <span><small>CAN WE NUKE IT?</small><strong>NUKE SF</strong></span>
+        </button>
+      </div>
+
+      <div class="target-hint glass hidden" id="target-hint">
+        <span class="target-dot"></span>
+        <div><strong>SELECT A TARGET</strong><small>Click anywhere on the city</small></div>
+        <button id="cancel-target">ESC</button>
+      </div>
+
+      <div class="toast" id="toast" role="status"></div>
+      <div id="flash"></div>
+      <div id="loading"><div class="loader-mark">SF</div><span>BUILDING SAN FRANCISCO</span></div>
+    </main>
+  </body>
+</html>

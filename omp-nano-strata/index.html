@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#b9d7d0" />
+    <meta name="description" content="A tiny 3D San Francisco. Real traffic. Questionable decisions." />
+    <title>Nuke SF — A Tiny City Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-NWMA44FV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ZRBewgG4.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D model of San Francisco"></canvas>
+      <div class="scene-vignette"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 14.2 8l5.8-.7-4.1 4.1 4.1 4.1-5.8-.7L12 21.5 9.8 15.5l-5.8.7 4.1-4.1-4.1-4.1 5.8.7L12 2.5Z" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <div class="brand-name">NUKE<span>SF</span></div>
+            <div class="brand-tagline">a tiny city simulator</div>
+          </div>
+        </div>
+        <div class="top-meta">
+          <span class="live-dot"></span>
+          <span>LIVE SIMULATION</span>
+          <span class="meta-divider"></span>
+          <span>37.7749° N&nbsp; 122.4194° W</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="camera-button" title="Reset camera" aria-label="Reset camera">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button class="reset-button" id="reset-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            RESET CITY
+          </button>
+        </div>
+      </header>
+
+      <section class="city-card glass-panel">
+        <div class="eyebrow">WELCOME TO</div>
+        <h1>San Francisco</h1>
+        <div class="location-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          California, USA
+        </div>
+        <div class="city-card-rule"></div>
+        <div class="city-card-footer">
+          <span class="status-dot"></span>
+          <span id="city-status">CITY IS DOING FINE</span>
+        </div>
+      </section>
+
+      <aside class="status-card glass-panel">
+        <div class="panel-label">CITY DASHBOARD <span>01</span></div>
+        <div class="population"><strong>884K</strong><span>residents<br/>ish</span></div>
+        <div class="status-row"><span>Buildings</span><strong id="building-count">—</strong></div>
+        <div class="status-row"><span>Weather</span><strong class="weather-value">Cool & foggy</strong></div>
+        <div class="status-row"><span>Overall vibe</span><strong id="vibe-value">Peaceful</strong></div>
+      </aside>
+
+      <div class="side-tools">
+        <button class="tool-button active" id="clouds-button" aria-pressed="true" title="Toggle clouds">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.5 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 8a5 5 0 0 1 1 10H6.5Z"/></svg>
+          <span>CLOUDS</span>
+        </button>
+        <button class="tool-button active" id="traffic-button" aria-pressed="true" title="Toggle traffic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 16-1-5 2-4h12l2 4-1 5M7 16h10M7 16v3M17 16v3"/><circle cx="7.5" cy="12.5" r=".8" fill="currentColor"/><circle cx="16.5" cy="12.5" r=".8" fill="currentColor"/></svg>
+          <span>TRAFFIC</span>
+        </button>
+      </div>
+
+      <div class="target-hint" id="target-hint">
+        <span class="target-pulse"></span>
+        <span>TARGETING MODE</span>
+        <strong>CLICK THE CITY TO DEPLOY</strong>
+        <kbd>ESC</kbd>
+      </div>
+
+      <div class="crosshair" id="crosshair" aria-hidden="true">
+        <span class="crosshair-ring"></span>
+        <span class="crosshair-line horizontal"></span>
+        <span class="crosshair-line vertical"></span>
+        <span class="crosshair-dot"></span>
+      </div>
+
+      <div class="bottom-left">
+        <div class="control-hint">
+          <span><i class="mouse-icon"></i> DRAG TO ORBIT</span>
+          <span>SCROLL TO ZOOM</span>
+          <span>RIGHT-DRAG TO PAN</span>
+        </div>
+        <div class="traffic-ticker glass-panel">
+          <span class="ticker-label"><span class="live-dot"></span> LIVE TRAFFIC</span>
+          <span class="ticker-item"><b class="car-dot"></b><strong id="car-count">18</strong> CARS</span>
+          <span class="ticker-item"><b class="boat-dot"></b><strong id="boat-count">6</strong> BOATS</span>
+          <span class="ticker-item"><b class="plane-dot"></b><strong id="plane-count">3</strong> PLANES</span>
+        </div>
+      </div>
+
+      <section class="nuke-panel">
+        <div class="nuke-copy">
+          <span class="eyebrow">CAN WE NUKE IT?</span>
+          <p>Go on. We won't judge.</p>
+        </div>
+        <button id="nuke-button" class="nuke-button">
+          <span class="nuke-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M16 3v7M16 22v7M3 16h7M22 16h7M6.8 6.8l5 5M20.2 20.2l5 5M25.2 6.8l-5 5M11.8 20.2l-5 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          </span>
+          <span class="nuke-button-text"><strong>NUKE SAN FRANCISCO</strong><small>ONE VERY BIG MISTAKE <kbd>N</kbd></small></span>
+          <span class="button-arrow">↗</span>
+        </button>
+      </section>
+
+      <div class="toast" id="toast">Drag to explore. Scroll to zoom. Try not to press the big red button.</div>
+
+      <section class="result-card glass-panel" id="result-card" aria-live="polite">
+        <div class="result-icon">✳</div>
+        <div>
+          <div class="eyebrow">TARGET NEUTRALIZED</div>
+          <h2 id="result-title">San Francisco, but make it crater.</h2>
+          <p id="result-detail">A bold urban planning choice.</p>
+        </div>
+        <button id="result-reset">START OVER <span>↻</span></button>
+      </section>
+
+      <div class="screen-flash" id="screen-flash"></div>
+    </main>
+  </body>
+</html>
