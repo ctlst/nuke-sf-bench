@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#082b3a" />
+    <meta name="description" content="A tiny living San Francisco with cars, ferries, planes, clouds, and one extremely big button." />
+    <title>Small SF — A very big button</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23f26b4f%22/><text x=%2250%22 y=%2268%22 text-anchor=%22middle%22 font-size=%2252%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22>SF</text></svg>" />
+    <script type="module" crossorigin src="./assets/index-B_NU3sDu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C2J6yfLd.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D miniature San Francisco"></canvas>
+      <div class="scene-shade" aria-hidden="true"></div>
+      <div id="labels" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Small SF home">
+          <span class="brand-mark">SF<span>✦</span></span>
+          <span class="brand-copy"><strong>small sf</strong><small>A LIVING LITTLE CITY</small></span>
+        </a>
+        <div class="live-pill"><span class="live-dot"></span> LIVE IN THE BAY <span class="pill-divider"></span><span id="city-time">6:42 PM</span></div>
+        <div class="top-actions">
+          <button class="icon-text-button" id="sound-button" type="button" aria-label="Toggle sound"><span class="sound-icon">♪</span><span id="sound-label">SOUND OFF</span></button>
+          <button class="icon-text-button" id="help-button" type="button" aria-label="How to play"><span class="help-icon">?</span> HOW TO PLAY</button>
+        </div>
+      </header>
+
+      <section class="hero-copy">
+        <div class="eyebrow"><span></span> 37.7749° N &nbsp; 122.4194° W</div>
+        <h1>San Francisco,<br /><em>in miniature.</em></h1>
+        <p>A tiny city with a lot going on.<br />And one very big button.</p>
+      </section>
+
+      <aside class="pulse-panel" aria-label="City status">
+        <div class="panel-heading"><span>CITY PULSE</span><span class="pulse-bars"><i></i><i></i><i></i></span></div>
+        <div class="weather-row"><div class="weather-icon">☁</div><div><strong>Pacific fog</strong><small>14°C · a classic SF day</small></div><span class="weather-temp">14°</span></div>
+        <div class="stats-grid">
+          <div><span class="stat-icon car-icon">▰</span><strong id="car-count">24</strong><small>CARS</small></div>
+          <div><span class="stat-icon boat-icon">≈</span><strong id="boat-count">6</strong><small>BOATS</small></div>
+          <div><span class="stat-icon plane-icon">✈</span><strong id="plane-count">3</strong><small>PLANES</small></div>
+        </div>
+        <div class="vibes-row"><span>City vibes</span><strong>IMMACULATE <span>✦</span></strong></div>
+      </aside>
+
+      <div class="map-tools" aria-label="Map controls">
+        <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        <button id="recenter" type="button" aria-label="Reset camera"><span>⌖</span></button>
+      </div>
+
+      <div class="explore-hint"><span class="mouse-icon"></span><span>DRAG TO EXPLORE<br /><small>SCROLL TO ZOOM</small></span></div>
+
+      <div class="legend" aria-label="Map legend">
+        <span><i class="legend-dot car-dot"></i> CARS</span>
+        <span><i class="legend-dot boat-dot"></i> FERRIES</span>
+        <span><i class="legend-dot plane-dot"></i> PLANES</span>
+      </div>
+
+      <section class="control-dock" aria-label="Game controls">
+        <div class="dock-caption"><span class="caption-line"></span><span id="dock-caption-text">THE IMPORTANT PART</span><span class="caption-line"></span></div>
+        <div class="dock-buttons">
+          <button class="round-control" id="pause-button" type="button" aria-label="Pause simulation"><span id="pause-icon">Ⅱ</span><small id="pause-label">PAUSE</small></button>
+          <button class="nuke-button" id="nuke-button" type="button"><span class="nuke-symbol">☢</span><span class="nuke-button-copy"><strong id="nuke-button-label">NUKE SF</strong><small id="nuke-button-subtitle">just because</small></span><span class="button-spark">✦</span></button>
+          <button class="round-control" id="reset-button" type="button" aria-label="Reset city"><span>↺</span><small>RESET</small></button>
+        </div>
+        <div class="dock-footnote"><span class="tiny-dot"></span> NO ACTUAL DESTRUCTION. JUST VIBES. <span class="tiny-dot"></span></div>
+      </section>
+
+      <div id="toast" role="status"></div>
+
+      <div class="modal-backdrop" id="help-modal" aria-hidden="true">
+        <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+          <button class="modal-close" id="close-help" type="button" aria-label="Close help">×</button>
+          <div class="modal-eyebrow">WELCOME TO THE NEIGHBORHOOD</div>
+          <h2 id="help-title">A little city.<br /><em>A lot of possibilities.</em></h2>
+          <p>Explore a handcrafted miniature San Francisco. Watch the traffic, follow the ferries, and see where the planes are headed.</p>
+          <div class="help-instructions">
+            <div><span>01</span><strong>Look around</strong><small>Drag the map to pan. Scroll or pinch to zoom.</small></div>
+            <div><span>02</span><strong>Make it rain clouds</strong><small>The fog rolls in. The city keeps moving.</small></div>
+            <div><span>03</span><strong>Press the big button</strong><small>Nuke SF. Then reset and try again.</small></div>
+          </div>
+          <button class="modal-primary" id="got-it" type="button">LET’S EXPLORE <span>→</span></button>
+          <div class="keyboard-note">KEYBOARD SHORTCUTS &nbsp; <kbd>N</kbd> nuke &nbsp; <kbd>Space</kbd> pause &nbsp; <kbd>R</kbd> reset</div>
+        </section>
+      </div>
+
+      <div id="nuke-cinematic" aria-hidden="true">
+        <div class="nuke-flash"></div>
+        <div class="nuke-scanlines"></div>
+        <div class="nuke-message"><span id="nuke-kicker">TARGET ACQUIRED</span><strong id="nuke-message-title">CAN WE<br />NUKE IT?</strong><small id="nuke-message-subtitle">San Francisco is about to have a very bad day.</small></div>
+        <div class="meme-person" aria-hidden="true">
+          <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="61" cy="30" r="15" fill="#f2b38d" />
+            <path d="M47 25 Q60 5 77 24 L73 31 Q59 20 47 32Z" fill="#172b3a" />
+            <path d="M45 49 Q61 39 78 51 L85 94 Q61 105 38 91Z" fill="#f05245" />
+            <path d="M45 52 L25 78 L14 66 M78 53 L98 76 L108 61" fill="none" stroke="#f2b38d" stroke-width="9" stroke-linecap="round" />
+            <path d="M48 94 L42 135 L58 139 L65 102 M67 101 L76 137 L94 132 L82 91" fill="#e5a34d" />
+            <path d="M40 134 L28 148 L48 151 L59 139 M76 136 L74 151 L98 151 L91 132" fill="#f7f3e9" />
+            <path d="M28 148 L20 151 L25 157 L49 153 M74 151 L70 158 L99 158 L98 151" fill="#172b3a" />
+          </svg>
+          <span>SAN FRANCISCO</span>
+        </div>
+      </div>
+
+      <div class="nuke-summary" id="nuke-summary" aria-hidden="true">
+        <div class="summary-card">
+          <div class="summary-icon">☢</div>
+          <div class="modal-eyebrow">A VERY SMALL APOCALYPSE</div>
+          <h2>San Francisco<br /><em>has left the chat.</em></h2>
+          <p>The fog is still rolling in. The ferries are fine.<br />The city is... taking a break.</p>
+          <button id="bring-back" type="button">BRING SF BACK <span>↺</span></button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

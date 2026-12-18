@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Mistral 5 Nano · OMP vs DeepSeek Harness · Nuke SF Bench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101216;color:#f6f7fa;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1830px;margin:auto;padding:clamp(14px,2.4vw,44px)}header,.label,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-.7px}h2{font-size:18px;letter-spacing:-.4px}p{color:#c1c7d0;font-size:14px}header{margin-bottom:24px}
+nav{padding:4px;background:#21252c;border:1px solid #353943;border-radius:11px;gap:3px}
+button,a{cursor:pointer;font:inherit;font-weight:550;color:#ccd2dc}button{border:none;background:none;border-radius:7px;padding:7px 13px;font-size:14px}button:hover{background:#373c46}button[aria-pressed=true]{background:#e9edfa;color:#191d26}a{font-size:14px;color:#a9ceff;text-underline-offset:4px}a:hover{color:white}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.label{margin-bottom:10px}img{border-radius:10px;width:100%;height:auto;display:block;aspect-ratio:3/2}article p{margin:10px 0 20px}
+table{width:100%;text-align:right;border-collapse:collapse}th,td{padding:9px 12px;border-bottom:1px solid #30343e}th:first-child,td:first-child{text-align:left;padding-left:0;width:43%}td:last-child,th:last-child{padding-right:0}td:first-child{color:#c1c7d0}thead{background:#1b1e25}thead th:first-child{padding-left:12px}thead th:last-child{padding-right:12px}footer{padding:16px 0;color:#b6bdc9;font-size:14px}
+:focus-visible{outline:3px solid #83bdff;outline-offset:3px}
+@media(max-width:780px){section{grid-template-columns:1fr;gap:8px}nav{width:100%;display:grid;grid-template-columns:repeat(5,1fr)}button{padding:8px 0;font-size:12px}table{font-size:13px}td,th{padding:8px 3px}header{margin-bottom:15px}}
+.frame{display:block;cursor:zoom-in}.label a{white-space:nowrap}footer a{display:inline-block;margin-top:10px}
+@media(max-width:500px){.label{gap:5px}.label a{font-size:13px}h2{font-size:16px}h1{font-size:22px}}
+</style></head>
+<body><main>
+<header><div><a href="../#nano">← Nuke SF Bench</a><h1>Mistral 5 Nano on Strata</h1><p>RTX 3090 at 220 W · High effort · 196,608 tokens</p></div>
+<nav aria-label="Compare game screenshots">
+<button aria-pressed="true">Opening</button><button aria-pressed="false">Zoom</button><button aria-pressed="false">Impact</button><button aria-pressed="false">Plume</button><button aria-pressed="false">Reset</button>
+</nav></header>
+<section aria-label="Game screenshots">
+<article><div class="label"><h2>OMP · 15m 31.3s</h2><a href="../omp-nano-strata/" target="_blank" rel="noopener">Play OMP ↗</a></div>
+<a class="frame" href="omp/preview.png" target="_blank" rel="noopener"><img src="omp/preview.png" alt="OMP city with traffic and cloud controls" width="1080" height="720"></a><p>Choose a target and toggle traffic or clouds. Reset brought back all 77 buildings.</p></article>
+<article><div class="label"><h2>DeepSeek Harness · 16m 25.7s</h2><a href="../deepseek-nano-strata/" target="_blank" rel="noopener">Play DeepSeek ↗</a></div>
+<a class="frame" href="deepseek/preview.png" target="_blank" rel="noopener"><img src="deepseek/preview.png" alt="DeepSeek Harness city with landmark labels and a pause button" width="1080" height="720"></a><p>Pause the city or play the animated meme. The end screen restores the city with one click.</p></article>
+</section>
+<table aria-label="Benchmark results"><thead><tr><th>Measurement</th><th>OMP</th><th>DeepSeek Harness</th></tr></thead><tbody>
+<tr><td>Time to finish</td><td>15m 31.3s</td><td>16m 25.7s</td></tr>
+<tr><td>Server decode</td><td>71.79 tok/s</td><td>72.30 tok/s</td></tr>
+<tr><td>Whole task</td><td>61.59 tok/s</td><td>57.13 tok/s</td></tr>
+<tr><td>Generated tokens</td><td>57,361</td><td>56,314</td></tr>
+<tr><td>Requests / tool results</td><td>30 / 41</td><td>52 / 77</td></tr>
+<tr><td>Prompt processing</td><td>100.70 s</td><td>114.11 s</td></tr>
+<tr><td>Input reused</td><td>98.39%</td><td>99.00%</td></tr>
+<tr><td>Time outside requests</td><td>28.91 s</td><td>75.77 s</td></tr>
+</tbody></table>
+<footer>OMP finished 54.4 seconds earlier. DeepSeek spent 46.9 seconds more outside model requests, including tool work. Each harness built one game from the same prompt and two images. Both passed Chrome gameplay checks at 1080 × 720. Screenshots show corresponding stages at different points in each animation.<br><a href="https://github.com/ctlst/nuke-sf-bench/blob/main/nano.md">Settings, timing and browser checks</a> · <a href="../#benchmarks">All results</a></footer>
+</main>
+<script>
+const stages = [
+  ['preview', 'An isometric city with piers and traffic controls', 'A miniature city with landmark labels and a pause button'],
+  ['camera', 'Zoomed view of the city and downtown buildings', 'Closer view of the labeled skyline'],
+  ['effect', 'The selected point of impact in the city', 'The citywide animation starts'],
+  ['plume', 'Smoke rising over the target', 'The falling figure and meme caption over the city'],
+  ['restored', 'All 77 buildings restored', 'The city after selecting Bring SF Back']
+];
+const buttons = [...document.querySelectorAll('nav button')];
+const frames = [...document.querySelectorAll('article img')];
+const keys = buttons.map(button => button.textContent.toLowerCase());
+function showStage(i) {
+  buttons.forEach((button, n) => button.setAttribute('aria-pressed', String(n === i)));
+  frames.forEach((image, n) => {
+    const label = n ? 'DeepSeek Harness' : 'OMP';
+    const path = (n ? 'deepseek/' : 'omp/') + stages[i][0] + '.png';
+    image.alt = label + ' · ' + stages[i][n + 1];
+    image.parentElement.href = path;
+    image.src = path;
+  });
+}
+function fromHash() {
+  showStage(Math.max(0, keys.indexOf(location.hash.slice(1))));
+}
+buttons.forEach((button, i) => {
+  button.addEventListener('click', () => {
+    history.replaceState(null, '', '#' + keys[i]);
+    showStage(i);
+  });
+  button.addEventListener('keydown', event => {
+    if (!['ArrowRight','ArrowLeft'].includes(event.key)) return;
+    event.preventDefault();
+    const next = buttons[(i + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length];
+    next.focus();
+    next.click();
+  });
+});
+window.addEventListener('hashchange', fromHash);
+fromHash();
+</script></body></html>
