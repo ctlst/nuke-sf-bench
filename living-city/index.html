@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#111820" />
+    <meta name="description" content="An original, geographically grounded living San Francisco simulation." />
+    <title>San Francisco — Living City</title>
+    <script type="module" crossorigin src="./assets/index-CtqEW-QZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-j369yajH.css">
+    <style>
+      .credits {margin-top:8px;width:fit-content;padding:4px 7px;border-radius:4px;background:#111820db;color:#ecf2f8;font:11px/1.4 system-ui,sans-serif;pointer-events:auto}
+      .credits a {color:inherit;text-underline-offset:2px}
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <div id="scene" aria-label="Interactive 3D San Francisco simulation"></div>
+      <div id="loading" class="loading"><span class="loading-mark"></span><span>Building the city</span></div>
+      <header class="hud-header">
+        <div class="eyebrow">LIVING CITY / 37.7749° N</div>
+        <h1>San Francisco</h1>
+        <div id="status" class="status"><span class="live-dot"></span><span>Simulation live</span></div>
+        <div class="credits"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> · <a href="https://github.com/ctlst/nuke-sf-bench/blob/main/living-city/SOURCES.md" target="_blank" rel="noopener noreferrer">DataSF &amp; credits</a></div>
+      </header>
+      <section class="hud-panel" aria-label="Simulation controls">
+        <div class="control-group">
+          <label for="view">Viewpoint</label>
+          <select id="view">
+            <option value="overview">Bay overview</option>
+            <option value="downtown">Downtown</option>
+            <option value="golden-gate">Golden Gate</option>
+            <option value="bay-bridge">Bay Bridge</option>
+            <option value="twin-peaks">Twin Peaks</option>
+            <option value="ferry">Ferry Building</option>
+            <option value="alcatraz">Alcatraz</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="time">Light</label>
+          <select id="time">
+            <option value="morning">Morning</option>
+            <option value="noon" selected>Noon</option>
+            <option value="golden">Golden hour</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+        <div class="control-group compact-group">
+          <button id="fog" class="button" aria-pressed="true">Coastal fog</button>
+          <button id="pause" class="button" aria-pressed="false">Pause</button>
+        </div>
+      </section>
+      <nav class="view-dots" aria-label="Quick viewpoints">
+        <button data-view="overview" class="active" title="Bay overview">Bay</button>
+        <button data-view="downtown" title="Downtown">Downtown</button>
+        <button data-view="golden-gate" title="Golden Gate">Bridge</button>
+        <button data-view="twin-peaks" title="Twin Peaks">Hills</button>
+        <button data-view="ferry" title="Ferry Building">Waterfront</button>
+      </nav>
+      <div class="hud-footer">
+        <div class="hint"><span class="mouse-icon">↔</span> Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+        <button id="nuke" class="nuke-button"><span class="nuke-symbol">✦</span> Nuke SF Bench <span class="fictional">fictional</span></button>
+      </div>
+      <div id="toast" class="toast" role="status"></div>
+      <div id="nuke-modal" class="modal" hidden>
+        <div class="modal-card">
+          <div class="eyebrow">OPTIONAL GAME CONTROL</div>
+          <h2>Nuke SF Bench</h2>
+          <p>A fictional, stylized reset effect. No real-world event is represented. The city will rebuild automatically.</p>
+          <div class="modal-actions"><button id="nuke-cancel" class="button">Cancel</button><button id="nuke-confirm" class="button primary">Run bench</button></div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#181c25;font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:22px clamp(16px,4vw,42px) 60px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(28px,3.5vw,42px);letter-spacing:-.045em}h2{font-size:22px;letter-spacing:-.025em}h3{font-size:16px}.games,.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.games{margin-top:16px}.games article{border:1px solid #ccd2dc;background:white}.games img{display:block;width:100%;height:auto}.game-info{padding:12px 16px}.play-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:6px 0}.play-links a{font-weight:650}.note,figcaption{color:#475266;font-size:14px}.play-links .download{font-size:14px;font-weight:400;align-self:center}a{color:#174ea6;text-underline-offset:3px}a:focus-visible{outline:3px solid #1f6ad1;outline-offset:2px}section{margin-top:32px}section>h2{margin-bottom:8px}.scroll{overflow:auto;margin:12px 0}table{border-collapse:collapse;background:white;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #d9dfe7;white-space:nowrap}thead{font-size:13px;color:#475266}td.num,th.num{text-align:right}.detail{background:#eaf0f9;border:1px solid #c8d6eb;padding:12px 16px;margin:12px 0}.detail p{margin-top:4px}.detail,.prompt{max-width:82ch}.prompt{white-space:pre-wrap;font:inherit;border:1px solid #ccd2dc;margin:8px 0 16px;padding:4px 14px}.refs{max-width:680px}.refs img{display:block;height:185px;width:100%;object-fit:contain;background:#e8ebf0}.refs figcaption{padding-top:5px}@media(max-width:600px){.games{grid-template-columns:1fr}.refs img{height:130px}th,td{padding:8px}main{padding-top:16px}}
 .summary{background:white;border:1px solid #ccd2dc;padding:16px 20px;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:15px}.summary h3{margin-top:5px}.summary a,nav a{font-weight:600}header,nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px}nav{font-size:15px}section,[id]{scroll-margin-top:14px}
-</style></head><body><main><header><h1>Nuke SF Bench</h1><nav><a href="./nano-compare/">Nano · OMP vs DeepSeek Harness</a><a href="#benchmarks">Benchmarks</a><a href="#prompt">Prompt</a></nav></header><div class="games"><article>
+</style></head><body><main><header><h1>Nuke SF Bench</h1><nav><a href="./nano-compare/">Nano · OMP vs DeepSeek Harness</a><a href="#living-city">Living City</a><a href="#benchmarks">Benchmarks</a><a href="#prompt">Prompt</a></nav></header><div class="games"><article>
     <a href="./deepseek-inkling/" aria-label="Play Inkling 2 Mini built with DeepSeek Harness"><img width="1600" height="1000" src="screenshots/deepseek-inkling.png" alt="Inkling 2 Mini city built with DeepSeek Harness"></a>
     <div class="game-info"><h2>Inkling 2 Mini</h2><p class="note">Served by custom vLLM</p><div class="play-links">
     <a href="./deepseek-inkling/">Play DeepSeek Harness</a>
@@ -57,7 +57,24 @@
     <p>OMP took <strong>46m 16s</strong> on llama.cpp. Prompt processing took 22m 02s on llama.cpp and 1m 41s on Strata. The Strata build retained earlier images and generated 9.2% fewer tokens.</p>
     <a href="https://github.com/ctlst/nuke-sf-bench/blob/main/nano.md">Settings, timings and browser checks</a>
     </div></div>
-<section id="benchmarks"><h2>Harness benchmarks</h2><p>Single RTX 3090 at 220 W · high reasoning effort. Qwen4 used a 245,760-token context. Inkling, Flash Next and Mistral 5 Nano used 196,608.</p>
+<section id="living-city" aria-labelledby="living-title">
+<h2 id="living-title">Living City · Extended Nano run</h2>
+<div class="games">
+<article>
+  <a href="./living-city/"><img loading="lazy" width="1600" height="1000" src="screenshots/living-city.png" alt="Play Living City, a view across San Francisco toward the Golden Gate"></a>
+  <div class="game-info"><div class="play-links"><a href="./living-city/">Play Living City</a><a class="download" href="screenshots/living-city.png" download>Download PNG</a></div>
+  <p class="note">Mistral 5 Nano · OMP · patched Strata</p></div>
+</article>
+<div class="summary">
+  <h3>524,288-token context · 1 h 58 min 7 s</h3>
+  <p>OMP studied aerial photos and maps, then built the city from 176,216 building footprints and 17,178 road records. It generated 228,445 tokens across 441 model calls.</p>
+  <p>All 240 road vehicles, six boats, five planes and four cable cars moved. Five boat routes cross land. Use hardware acceleration.</p>
+  <p class="note">This run used a custom research prompt and a larger context window. The benchmark table covers the standard prompt only.</p>
+  <a href="https://github.com/ctlst/nuke-sf-bench/tree/main/living-city#readme">Run details, data sources and browser checks →</a>
+</div>
+</div>
+</section>
+<section id="benchmarks"><h2>Harness benchmarks</h2><p>Single RTX 3090 at 220 W · high reasoning effort. Qwen4 used a 245,760-token context. Inkling, Flash Next and the standard Mistral 5 Nano runs used 196,608.</p>
 <div class="scroll"><table><thead><tr><th>Model</th><th>Harness</th><th>Engine</th><th class="num">Prompt cache hit</th><th>Fresh build</th><th class="num">Calls</th><th class="num">Output tokens</th><th class="num">Active tok/s</th><th class="num">Whole-task tok/s</th></tr></thead>
 <tbody><tr><th scope="row">Inkling 2 Mini</th><td>OMP</td><td>custom vLLM</td><td class="num">84.6%²</td><td>20m 42s</td><td class="num">64</td><td class="num">90,327</td><td class="num">115.9</td><td class="num">72.7</td></tr>
 <tr><th scope="row">Inkling 2 Mini</th><td>DeepSeek Harness</td><td>custom vLLM</td><td class="num">95.4%²</td><td>25m 18s</td><td class="num">76</td><td class="num">134,798</td><td class="num">113.9</td><td class="num">88.8</td></tr>

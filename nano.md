@@ -2,6 +2,8 @@
 
 [Compare OMP and DeepSeek Harness side by side](https://ctlst.github.io/nuke-sf-bench/nano-compare/) · [All benchmarks](https://ctlst.github.io/nuke-sf-bench/#benchmarks)
 
+**Extended experiment** · [Play Living City](https://ctlst.github.io/nuke-sf-bench/living-city/) · [Read the 524,288-token run report](living-city/README.md). This separate OMP run used a custom research brief and geographic data.
+
 ## OMP and DeepSeek Harness on patched Strata
 
 **OMP finished 54.4 seconds earlier.** Nano decoded at nearly the same speed in both runs. DeepSeek Harness spent 46.9 seconds more outside model requests, including time on tools. Each harness built one game from the same [prompt](inputs/prompt.txt), [city reference](inputs/reference-1.webp) and [meme](inputs/reference-2.webp). The games and tool choices differed, so the timing gap describes just these two builds.
