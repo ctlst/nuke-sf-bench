@@ -2,7 +2,7 @@
 
 [Compare OMP and DeepSeek Harness side by side](https://ctlst.github.io/nuke-sf-bench/nano-compare/) · [All benchmarks](https://ctlst.github.io/nuke-sf-bench/#benchmarks)
 
-**Extended experiment** · [Play Living City](https://ctlst.github.io/nuke-sf-bench/living-city/) · [Read the 524,288-token run report](living-city/README.md). This separate OMP run used a custom research brief and geographic data.
+**Extended experiment** · [Compare ten views and timings](https://ctlst.github.io/nuke-sf-bench/living-compare/) · [Play Living City with OMP](https://ctlst.github.io/nuke-sf-bench/living-city/) · [Play Living Atlas with DeepSeek Harness](https://ctlst.github.io/nuke-sf-bench/living-atlas/) · [Read the comparison report](living-compare/README.md). These two runs used the same custom research brief and a 524,288-token window. The following results cover the standard prompt.
 
 ## OMP and DeepSeek Harness on patched Strata
 

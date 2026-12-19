@@ -1,6 +1,6 @@
 # San Francisco — Living City
 
-[Play Living City](https://ctlst.github.io/nuke-sf-bench/living-city/) · [Gallery](https://ctlst.github.io/nuke-sf-bench/#living-city) · [Data, photographs and licenses](SOURCES.md) · [Standard Nano runs](../nano.md)
+[Play Living City](https://ctlst.github.io/nuke-sf-bench/living-city/) · [Compare with Living Atlas](https://ctlst.github.io/nuke-sf-bench/living-compare/) · [Gallery](https://ctlst.github.io/nuke-sf-bench/#living-city) · [Data, photographs and licenses](SOURCES.md) · [Standard Nano runs](../nano.md)
 
 Mistral 5 Nano built this city in **1 h 58 min 7 s** on December 18, 2026. OMP had a 524,288-token context and an expanded brief to research San Francisco and make a geographically recognizable, moving city. The [standard benchmark](../nano.md) used a different prompt and a smaller window. This experiment is listed separately.
 
@@ -41,5 +41,7 @@ Chrome on an M4 Pro rendered about **60 fps** over a 2.53-second sample of the 1
 - All 240 road vehicles, six boats, five aircraft and four cable cars moved. Vehicle positions held during pause and changed again on resume.
 - Five of the six boat routes cross land according to the game's terrain mask. The check sampled 2,000 points per route. Boats can disappear into the terrain.
 - One of 480 sampled vehicle centers fell within a building footprint in plan view. The two-frame test did not measure 3D collisions.
+
+The [extended comparison](../living-compare/README.md) adds a 601-frame traffic check for both games. It found that 165 of 240 road vehicles in Living City jumped more than ten meters in one frame at least once. The two-frame footprint test above does not capture jumps between roads.
 
 This directory contains the playable production build. The Pages copy uses relative asset and map URLs and shows data attribution. The simulation code and route behavior are preserved.

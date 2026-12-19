@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#eef2f3" />
+    <title>San Francisco — Living Atlas</title>
+    <script type="module" crossorigin src="./assets/index-BxHkABA-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CG4gNIEH.css">
+    <style>
+      .data-credits{position:absolute;right:20px;top:112px;max-width:calc(100% - 332px);padding:5px 8px;background:#101824dc;color:white;border-radius:4px;font:11px/1.35 system-ui,sans-serif;text-align:right;pointer-events:auto}
+      .data-credits a{color:inherit;text-underline-offset:2px}
+      @media(max-width:760px){.data-credits{right:10px;top:86px;max-width:calc(100% - 192px);font-size:10px}}
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="city-canvas" aria-label="Interactive 3D map of San Francisco"></canvas>
+      <div id="loading" class="loading" role="status">
+        <div class="loading-mark"></div>
+        <div><strong>Building the living atlas</strong><span id="loading-detail">Reading local geographic data…</span></div>
+      </div>
+      <header class="topbar ui-panel">
+        <div class="brand"><span class="brand-kicker">LIVING ATLAS / 01</span><h1>San Francisco</h1><span class="brand-sub">A miniature city in motion</span></div>
+        <div class="top-actions">
+          <button id="pause-button" class="button" type="button" aria-pressed="false">Pause</button>
+          <button id="reset-button" class="button" type="button">Reset view</button>
+        </div>
+      </header>
+      <div class="data-credits"><a href="https://github.com/ctlst/nuke-sf-bench/blob/main/living-atlas/SOURCES.md" target="_blank" rel="noopener noreferrer">DataSF · Mapzen · Credits</a><br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+      <section class="viewpoints ui-panel" aria-label="Curated viewpoints">
+        <div class="panel-label">VIEWPOINTS</div>
+        <div class="viewpoint-list">
+          <button class="viewpoint active" data-view="overview" type="button">Overview</button>
+          <button class="viewpoint" data-view="region" type="button">Bay Area</button>
+          <button class="viewpoint" data-view="downtown" type="button">Downtown</button>
+          <button class="viewpoint" data-view="waterfront" type="button">Waterfront</button>
+          <button class="viewpoint" data-view="golden-gate" type="button">Golden Gate</button>
+          <button class="viewpoint" data-view="twin-peaks" type="button">Twin Peaks</button>
+          <button class="viewpoint" data-view="street" type="button">Market St</button>
+        </div>
+      </section>
+      <section class="conditions ui-panel" aria-label="Time and weather">
+        <div class="condition-row"><span class="panel-label">LIGHT</span><span id="time-label">16:30</span></div>
+        <input id="time-slider" type="range" min="6" max="22" step="0.25" value="16.5" aria-label="Time of day" />
+        <div class="condition-row weather-row"><span class="panel-label">WEATHER</span><div class="segmented"><button class="weather active" data-weather="clear" type="button">Clear</button><button class="weather" data-weather="fog" type="button">Coastal fog</button></div></div>
+        <div class="live-status"><span class="status-dot"></span><span id="live-label">CITY LIVE</span><span id="vehicle-count">— vehicles</span></div>
+      </section>
+      <section class="bench ui-panel" aria-label="Optional fictional game control">
+        <div><span class="panel-label">OPTIONAL / FICTIONAL</span><button id="nuke-button" class="nuke-button" type="button">Nuke SF Bench</button></div>
+        <span class="bench-note">Stylized effect · auto rebuild</span>
+      </section>
+      <div class="help ui-panel"><span>Drag to orbit</span><span>Scroll to zoom</span><span>Right-drag to pan</span></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="nuke-flash" class="nuke-flash" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>
